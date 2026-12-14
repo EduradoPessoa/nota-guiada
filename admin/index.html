@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leads | Nota Guiada</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+<main class="wrap">
+  <h1>Leads cadastrados</h1>
+  <section class="card" aria-labelledby="h-t">
+    <h2 id="h-t">Acesso do administrador</h2>
+    <form id="f" class="row2">
+      <div class="field"><label for="tk">Token de administrador</label><input type="password" id="tk" autocomplete="off" required></div>
+      <div class="field"><label>&nbsp;</label><button class="btn" type="submit">Carregar leads</button></div>
+    </form>
+    <p class="msg" id="st" role="status"></p>
+  </section>
+  <section class="card" id="res" hidden>
+    <p><b id="tot"></b> <button type="button" class="btn" id="csv">Baixar CSV</button></p>
+    <table><thead><tr><th>Data</th><th>Nome</th><th>E-mail</th><th>Empresa</th><th>Perfil</th></tr></thead><tbody id="rows"></tbody></table>
+  </section>
+</main>
+<script src="/assets/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<form class="lead" data-lead data-after="reveal" novalidate>
+  <div class="hp" aria-hidden="true"><label for="site-g">Não preencha este campo</label><input type="text" id="site-g" name="site" tabindex="-1" autocomplete="off"></div>
+  <div class="field"><label for="nome-g">Seu nome</label><input type="text" id="nome-g" name="nome" autocomplete="name" maxlength="100" required></div>
+  <div class="field"><label for="email-g">E-mail de trabalho</label><input type="email" id="email-g" name="email" autocomplete="email" maxlength="254" required></div>
+  <div class="row2">
+    <div class="field"><label for="emp-g">Empresa <span class="opt">(opcional)</span></label><input type="text" id="emp-g" name="empresa" autocomplete="organization" maxlength="100"></div>
+    <div class="field"><label for="perfil-g">Você é</label>
+      <select id="perfil-g" name="perfil" required>
+        <option value="">Selecione</option>
+        <option value="autonomo-ti">Desenvolvedor ou consultor autônomo</option>
+        <option value="empresa-ti">Empresa de TI ou software</option>
+        <option value="prestador">Outro prestador de serviços</option>
+        <option value="contador">Contador ou escritório contábil</option>
+        <option value="outro">Outro</option>
+      </select></div>
+  </div>
+  <label class="chk"><input type="checkbox" name="consent" required><span>Concordo em receber o acesso e novidades sobre o Nota Guiada por e-mail. Posso sair quando quiser. <a href="/privacidade">Política de privacidade</a>.</span></label>
+  <button type="submit" class="btn big">Acessar grátis</button>
+  <p class="msg" data-status role="status" aria-live="polite"></p>
+</form>

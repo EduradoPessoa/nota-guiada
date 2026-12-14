@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auxiliar de NFS-e nacional | Nota Guiada</title>
+<meta name="description" content="Calcule ISS, IBS, CBS e retenções e veja o que digitar em cada passo do Emissor Nacional de NFS-e.">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+<main class="wrap">
+  <div class="top">
+    <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e6a52"/><path d="M9 16.5l4.5 4.5L23 11" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Nota Guiada</a>
+    <a class="lnk" href="/privacidade">Privacidade</a>
+  </div>
+
+  <section class="card gate" id="gate" hidden aria-labelledby="h-gate">
+    <h2 id="h-gate">Acesso gratuito com cadastro</h2>
+    <p>Informe seus dados uma vez e use o auxiliar quando quiser. Sem cartão e sem cobrança.</p>
+    <form class="lead" data-lead data-after="reveal" novalidate>
+  <div class="hp" aria-hidden="true"><label for="site-g">Não preencha este campo</label><input type="text" id="site-g" name="site" tabindex="-1" autocomplete="off"></div>
+  <div class="field"><label for="nome-g">Seu nome</label><input type="text" id="nome-g" name="nome" autocomplete="name" maxlength="100" required></div>
+  <div class="field"><label for="email-g">E-mail de trabalho</label><input type="email" id="email-g" name="email" autocomplete="email" maxlength="254" required></div>
+  <div class="row2">
+    <div class="field"><label for="emp-g">Empresa <span class="opt">(opcional)</span></label><input type="text" id="emp-g" name="empresa" autocomplete="organization" maxlength="100"></div>
+    <div class="field"><label for="perfil-g">Você é</label>
+      <select id="perfil-g" name="perfil" required>
+        <option value="">Selecione</option>
+        <option value="autonomo-ti">Desenvolvedor ou consultor autônomo</option>
+        <option value="empresa-ti">Empresa de TI ou software</option>
+        <option value="prestador">Outro prestador de serviços</option>
+        <option value="contador">Contador ou escritório contábil</option>
+        <option value="outro">Outro</option>
+      </select></div>
+  </div>
+  <label class="chk"><input type="checkbox" name="consent" required><span>Concordo em receber o acesso e novidades sobre o Nota Guiada por e-mail. Posso sair quando quiser. <a href="/privacidade">Política de privacidade</a>.</span></label>
+  <button type="submit" class="btn big">Acessar grátis</button>
+  <p class="msg" data-status role="status" aria-live="polite"></p>
+</form>
+
+  </section>
+
+  <div id="tool" hidden>
+  <header>
+    <p class="kicker" id="kicker">NFS-e padrão nacional · ano-teste 2026</p>
+    <h1>Auxiliar de NFS-e</h1>
+    <p class="sub">Informe o valor e os dados do cliente. A página calcula os tributos, escreve a descrição do serviço e lista o que digitar em cada passo do Emissor Nacional. Para empresas no lucro presumido e no Simples Nacional.</p>
+  </header>
+
+  <div class="grid">
+    <div class="col">
+      <section class="card" aria-labelledby="h-in">
+        <h2 id="h-in">Valor e serviço</h2>
+
+        <p class="lbl">Regime da sua empresa</p>
+        <div class="seg" role="radiogroup" aria-label="Regime tributário">
+          <label><input type="radio" name="regime" value="presumido" checked><span>Lucro presumido</span></label>
+          <label><input type="radio" name="regime" value="simples"><span>Simples Nacional</span></label>
+        </div>
+
+        <div class="seg" role="radiogroup" aria-label="Tipo de valor informado">
+          <label><input type="radio" name="modo" value="bruto" checked><span>Tenho o valor bruto</span></label>
+          <label><input type="radio" name="modo" value="liquido"><span>Quero receber líquido</span></label>
+        </div>
+
+        <div class="field big">
+          <label for="valor" id="lbl-valor">Valor bruto do serviço (R$)</label>
+          <input type="text" class="num" id="valor" inputmode="decimal" autocomplete="off" value="10.000,00">
+          <span class="hint">Valor de exemplo. Troque pelo valor da sua nota.</span>
+        </div>
+
+        <div class="field">
+          <label for="comp">Mês de emissão da nota</label>
+          <input type="month" id="comp" value="2026-12">
+          <span class="hint">Define as regras: 2026 é o ano-teste. De 2027 em diante a CBS é cobrada e PIS e Cofins acabam.</span>
+        </div>
+        <p class="alert" id="alerta-ano" hidden></p>
+
+        <div class="field" id="hib-f" hidden>
+          <label for="hib">IBS e CBS no Simples</label>
+          <select id="hib">
+            <option value="das">Dentro do DAS (padrão)</option>
+            <option value="hibrido">Por fora, regime regular (Simples híbrido)</option>
+          </select>
+          <span class="hint">Quem não fez a opção pelo regime regular de IBS e CBS continua recolhendo tudo no DAS.</span>
+        </div>
+        <div class="field" id="das-f" hidden>
+          <label for="das">Alíquota efetiva do Simples (%) <span class="opt">(opcional)</span></label>
+          <input type="text" class="num" id="das" inputmode="decimal" autocomplete="off" value="0,00">
+          <span class="hint">Só para estimar o DAS da nota. Fica na memória de cálculo e não vai para a NFS-e.</span>
+        </div>
+
+        <div class="field">
+          <label for="servico">Serviço prestado</label>
+          <select id="servico"></select>
+          <div class="tag ok" id="tag"></div>
+        </div>
+        <div class="field" id="indop-f" hidden>
+          <label for="indop">Indicador da operação (IBS/CBS)</label>
+          <select id="indop"></select>
+          <span class="hint">Este serviço pode ter local de incidência diferente. Escolha conforme onde o serviço é prestado.</span>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="desc">Desconto incondicional (R$)</label>
+            <input type="text" class="num" id="desc" inputmode="decimal" autocomplete="off" value="0,00">
+          </div>
+          <div class="field">
+            <label for="aliss">Alíquota de ISS (%)</label>
+            <input type="text" class="num" id="aliss" inputmode="decimal" autocomplete="off" value="2,00">
+          </div>
+        </div>
+        <p class="hint pull">A alíquota de ISS é a do seu município, entre 2% e 5%. Confira na legislação local.</p>
+
+        <div id="ret"><p class="lbl m">Retenções do tomador</p>
+        <label class="chk"><input type="checkbox" id="irrf" checked><span><b>IRRF 1,5%</b><br><span class="hint">Tomador pessoa jurídica retém sobre o valor da nota.</span></span></label>
+        <label class="chk"><input type="checkbox" id="pcc" checked><span><b id="pcc-t">PIS, Cofins e CSLL (4,65%)</b><br><span class="hint" id="pcc-h">Retenção das contribuições federais pelo tomador.</span></span></label>
+        </div>
+        <label class="chk"><input type="checkbox" id="issret"><span><b>ISS retido pelo tomador</b><br><span class="hint">Marque se o seu cliente é obrigado a reter o ISS.</span></span></label>
+
+        <details>
+          <summary>Alíquotas e limites</summary>
+          <div class="row2">
+            <div class="field"><label for="pis">PIS (%)</label><input type="text" class="num" id="pis" inputmode="decimal" value="0,65"></div>
+            <div class="field"><label for="cofins">Cofins (%)</label><input type="text" class="num" id="cofins" inputmode="decimal" value="3,00"></div>
+            <div class="field"><label for="csll">CSLL retida (%)</label><input type="text" class="num" id="csll" inputmode="decimal" value="1,00"></div>
+            <div class="field"><label for="irrfp">IRRF (%)</label><input type="text" class="num" id="irrfp" inputmode="decimal" value="1,50"></div>
+            <div class="field"><label for="cbs" id="l-cbs">CBS federal 2026 (%)</label><input type="text" class="num" id="cbs" inputmode="decimal" value="0,90"></div>
+            <div class="field"><label for="ibsuf" id="l-ibsuf">IBS estadual 2026 (%)</label><input type="text" class="num" id="ibsuf" inputmode="decimal" value="0,10"></div>
+            <div class="field"><label for="ibsmun" id="l-ibsmun">IBS municipal 2026 (%)</label><input type="text" class="num" id="ibsmun" inputmode="decimal" value="0,00"></div>
+          </div>
+          <p class="hint" id="h-aliq"></p>
+          <div class="field"><label for="min">Retenção dispensada até (R$)</label><input type="text" class="num" id="min" inputmode="decimal" value="10,00"><span class="hint">Retenção de valor igual ou menor que este limite não é feita.</span></div>
+        </details>
+      </section>
+
+      <section class="card" aria-labelledby="h-pes">
+        <h2 id="h-pes">Prestador e tomador</h2>
+        <div class="field">
+          <label for="munp">Município do prestador (sua empresa)</label>
+          <input type="text" id="munp" autocomplete="off" placeholder="Ex.: Campinas/SP">
+        </div>
+        <div class="field">
+          <label for="tnome">Tomador · nome ou razão social</label>
+          <input type="text" id="tnome" autocomplete="off" placeholder="Ex.: Empresa Cliente Ltda">
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="tdoc">Tomador · CPF/CNPJ</label>
+            <input type="text" id="tdoc" autocomplete="off" placeholder="00.000.000/0000-00">
+          </div>
+          <div class="field">
+            <label for="tloc">Tomador · município/UF</label>
+            <input type="text" id="tloc" autocomplete="off" placeholder="Ex.: São Paulo/SP">
+          </div>
+        </div>
+        <p class="hint">Os dados do cliente ficam só nesta página, no seu navegador. Nada disso é enviado.</p>
+      </section>
+
+      <section class="card" aria-labelledby="h-det">
+        <h2 id="h-det">Detalhes para a descrição</h2>
+        <div class="field">
+          <label for="sis">Sistema ou assunto <span class="opt">(opcional)</span></label>
+          <input type="text" id="sis" autocomplete="off" placeholder="Ex.: ERP TOTVS Protheus">
+        </div>
+        <div class="field">
+          <label for="ref">Contrato, pedido ou OS</label>
+          <input type="text" id="ref" autocomplete="off" placeholder="Ex.: contrato 123/2026">
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="per">Período de referência</label>
+            <input type="month" id="per" value="2026-12">
+          </div>
+          <div class="field">
+            <label for="hrs">Horas (opcional)</label>
+            <input type="text" id="hrs" inputmode="decimal" autocomplete="off" placeholder="Ex.: 40">
+          </div>
+        </div>
+        <label class="chk"><input type="checkbox" id="remoto" checked><span>Serviço prestado de forma remota</span></label>
+        <label class="chk" id="leg-f" hidden><input type="checkbox" id="leg" checked><span>Incluir a frase de optante pelo Simples Nacional<br><span class="hint">Ajuda o cliente a não reter IRRF, PIS, Cofins e CSLL.</span></span></label>
+        <div class="field">
+          <label for="det">O que foi entregue (opcional)</label>
+          <textarea id="det" class="sm" placeholder="Ex.: rotina de conferência de pedidos, relatório de estoque e ajustes no fluxo de aprovação."></textarea>
+        </div>
+      </section>
+    </div>
+
+    <div class="col" id="roteiro" aria-live="polite"></div>
+  </div>
+  <footer class="foot">Ferramenta de apoio ao preenchimento. Não é um emissor de notas, não tem vínculo com o governo e não substitui o seu contador. <a href="/privacidade">Privacidade</a></footer>
+  </div>
+</main>
+<script src="/assets/signup.js"></script>
+<script src="/assets/app.js"></script>
+</body>
+</html>
